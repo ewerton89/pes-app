@@ -1,0 +1,104 @@
+/* Definições de Variáveis Globais (Light Mode por Padrão) */
+:root {
+  color-scheme: light;
+  --canvas: #f4f6f8;
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-soft: #edf1f4;
+  --surface-sand: #e7ebef;
+  --ink: #07110d;
+  --heading: #101916;
+  --body: #33413c;
+  --muted: #75817c;
+  --border: rgba(15, 35, 27, 0.10);
+  --green: #10d981;
+  --green-strong: #00b968;
+  --blue: #2088ff;
+  --orange: #ff3e00;
+  --yellow: #ffbb26;
+  --overlay: rgba(4, 10, 8, 0.56);
+  --shadow-inset: inset 0 0 0 1px var(--border);
+  --shadow-soft: 0 18px 50px rgba(12, 28, 21, 0.08), inset 0 0 0 1px var(--border);
+  --shadow-float: 0 22px 70px rgba(4, 12, 9, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.45) inset;
+}
+
+/* Definições de Variáveis para o Modo Escuro */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #050807;
+  --surface: rgba(15, 20, 18, 0.88);
+  --surface-soft: #151b18;
+  --surface-sand: #1b221f;
+  --ink: #f7fbf9;
+  --heading: #f4faf7;
+  --body: #c5d0cb;
+  --muted: #7f8d87;
+  --border: rgba(226, 255, 241, 0.09);
+  --green: #21e493;
+  --green-strong: #0bc87b;
+  --blue: #5aa7ff;
+  --orange: #ff5c26;
+  --yellow: #ffca58;
+  --overlay: rgba(0, 0, 0, 0.76);
+  --shadow-soft: 0 18px 55px rgba(0, 0, 0, 0.32), inset 0 0 0 1px var(--border);
+  --shadow-float: 0 24px 80px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+
+/* Reset Global de Box-Sizing e Margens */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Estrutura Base e Transições de Tema */
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: var(--body);
+  font-family: "Manrope", sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Fundo com Iluminação de Estádio Dinâmica (Light Mode) */
+body {
+  background:
+    radial-gradient(900px 540px at 15% -10%, color-mix(in srgb, var(--green) 11%, transparent), transparent 64%),
+    radial-gradient(720px 500px at 95% 8%, color-mix(in srgb, var(--blue) 8%, transparent), transparent 62%),
+    var(--canvas);
+  background-attachment: fixed;
+  padding: 20px;
+}
+
+/* Fundo com Iluminação de Estádio Dinâmica (Dark Mode) */
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(850px 520px at 12% -8%, rgba(33, 228, 147, 0.12), transparent 64%),
+    radial-gradient(760px 520px at 100% 4%, rgba(43, 116, 255, 0.10), transparent 64%),
+    linear-gradient(180deg, #050807 0%, #080d0b 100%);
+}
+
+/* Inputs, Selects e Componentes de Formulário */
+input, select, textarea {
+  font-family: 'Manrope', sans-serif;
+}
+
+/* Botões Globais e Efeito de Click Físico */
+button {
+  font-family: 'Manrope', sans-serif;
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Animações fluidas das abas (Efeito Premium Fade-In + Slide) */
+@keyframes sportsPageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sports-page-active {
+  animation: sportsPageIn 0.28s ease both;
+}
